@@ -26,6 +26,52 @@ learnings and experiences.
 
 See link:BUILD.adoc[BUILD documentation] for technical details.
 
+=== AI API reviews
+
+The link:.github/skills/api-review/SKILL.md[API review skill] can review
+OpenAPI definitions in YAML or JSON, including any OpenAPI or earlier
+Swagger version, and their referenced contract fragments in pull requests
+in another repository. It uses the published guidelines and provides
+feedback in comments without modifying or committing code.
+
+To configure automatic reviews on GitHub.com:
+
+. Add the `api-review` skill directory to `.github/skills/` in the target
+	repository. It must be present in the pull request's head branch. Update
+	the copy when you want to use a newer version.
+. Enable GitHub Copilot code review for the repository, and ensure the
+	review environment can access the published guidelines.
+. In the target repository's *Settings*, create an active branch ruleset
+	with *Automatically request Copilot code review* enabled. Optionally select
+	*Review new pushes* to request re-reviews after updates.
+
+The ruleset requests reviews for pull requests targeting its configured
+branches, not just pull requests changing OpenAPI definitions. The skill
+instructs Copilot to restrict its feedback to those definitions and their
+referenced contract fragments, but GitHub
+decides whether to use the skill for each review. Check comment attributions
+or session logs to see whether it was used. Copilot does not see or reply to
+responses to its review comments, and a re-review may repeat earlier
+feedback. Always review its suggestions yourself. See
+https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review[GitHub's automatic review documentation]
+for prerequisites and configuration details.
+
+To request a review manually, open the target pull request and click
+*Request* next to *Copilot* under *Reviewers*. Use *Re-request review* after
+changes are pushed. This review can use the installed skill, but the review
+request does not let you select a specific skill.
+
+To request a one-off review without installing the skill, open Copilot Chat
+on GitHub.com with the target pull request as context and ask: 
+
+> Read and follow the API review instructions at https://github.com/zalando/restful-api-guidelines/blob/main/.github/skills/api-review/SKILL.md for this pull request. Review only its OpenAPI definitions and referenced contract fragments against the published guidelines; do not modify or commit code.
+
+Use a branch or commit URL that contains the skill if it has not yet been
+merged to `main`. This is a request to follow the linked instructions, not
+a guaranteed native skill invocation: it depends on Copilot being able to
+access the file and pull request. Ask for draft feedback if it cannot post
+comments.
+
 == License
 
 We have published these guidelines under the CC-BY (Creative commons
